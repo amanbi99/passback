@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Application Submissions</title>
+  <style> 
+    code {
+     
+    }
+</style>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f7fdf8; padding: 20px;">
+
+  <div style="max-width: 600px; margin: auto; background-color: #ffffff; border-left: 5px solid #28a745; padding: 20px; border-radius: 6px;">
+    <h2 style="color: #28a745; margin-top: 0;">You Have {{ submission_count }} Passport Appointment Submission{{ submission_count|pluralize }}</h2>
+
+    {% for submission in submission_list %}
+      <div style="border: 1px solid #d1e7dd; border-radius: 5px; padding: 15px; margin-bottom: 15px; background-color: #f0fff4;">
+        <p><strong>Name:</strong> {{ submission.applicant_name }}</p>
+        <p><strong>Order Number:</strong> <code style="-webkit-user-select: all; -ms-user-select: all; user-select: all; font-weight: bolder; font-size: large;">{{ submission.order_number }}</code></p>
+        <p><strong>Payment Method:</strong> {{ submission.payment_method }}</p>
+        <p><strong>Application Number:</strong> <code style="-webkit-user-select: all; -ms-user-select: all; user-select: all; font-weight: bolder; font-size: large;">{{ submission.application_numebr }}</code></p>
+        <p><strong>Submitted At:</strong> {{ submission.submitted_at }}</p>
+      </div>
+    {% endfor %}
+
+    <div style="background-color: #ffeaea; border-left: 4px solid #dc3545; padding: 12px 16px; border-radius: 4px; color: #b02a37; margin-top: 20px;">
+      <strong>⚠️ Warning:</strong> Make sure you pay the Appointment fee (for Immigration) within 3 hours of the application submission time.
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="https://pass251.com/submitted" style="background-color: #28a745; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; display: inline-block;">View Submissions</a>
+      <p style="margin-top: 10px; font-size: 14px;">
+        Contact us on Telegram: <a href="https://t.me/pass251" style="color: #28a745;">t.me/pass251</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

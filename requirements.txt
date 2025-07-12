@@ -1,0 +1,9 @@
+Django>=4.2
+celery
+redis>=4.0
+django-celery-beat>=2.5
+Pillow
+gevent
+django-redis
+django-environ
+psycopg2-binary
